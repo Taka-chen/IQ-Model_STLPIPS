@@ -1,0 +1,33 @@
+[train]
+python train_v2.py \
+  --images_root ./dataset/Face_black_v3 \
+  --csv_path    ./dataset/label/Face_black_v3_2.csv \
+  --model lpips --net alex --variant shift_tolerant \
+  --batch_size 2 \
+  --use_gpu --gpu_ids 0 \
+  --nThreads 12 \
+  --nepoch 5 --nepoch_decay 30 \
+  --print_freq 1024 --display_freq 1024 --save_latest_freq 4096 \
+  --checkpoints_dir ./checkpoints \
+  --name Lab_FaceROI_black_v3_2 --version_tag 1023_2
+
+
+[alex infer]
+python infer_lpips.py \
+  --weights ./checkpoints/1023_2_Lab_FaceROI_black_v3_2/best_net_.pth \
+  --net alex --variant shift_tolerant \
+  --ref ./dataset/Face_black_v3/GT.png \
+  --img_dir ./dataset/Face_black_v3 \
+  --out_csv ./results/1023_2/BlackFace_v3_2_trainingSet.csv \
+  --use_gpu --gpu_ids 0
+
+
+
+[vgg infer]
+python infer_lpips_vgg.py \
+  --weights ./checkpoints/08119_3_csv_rank_gpu/latest_net_.pth \
+  --ref ./dataset/Lab_Noise_Cropped/Lab_Noise_Cropped_0011_1.jpg \
+  --img_dir ./dataset/Random100_V2_BlackFace \
+  --out_csv ./results/0820/scores_vgg.csv \
+  --use_gpu --gpu_ids 0 \
+  --init_bs 8
